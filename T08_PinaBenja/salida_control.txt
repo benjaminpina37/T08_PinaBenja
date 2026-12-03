@@ -1,0 +1,23 @@
+=== TRAZABILIDAD DE ENTORNO ===
+Python: 3.13.18 | pandas: 2.2.3 | numpy: 2.4.6 | scikit-learn: 1.6.1
+
+=== PARTICIÓN POR BEAM_ID VERIFICADA (SOLAPAMIENTO = 0) ===
+Train (8 vigas, 40 filas): ['V000', 'V002', 'V003', 'V004', 'V005', 'V006', 'V007', 'V011']
+Val   (2 vigas, 10 filas): ['V001', 'V008']
+Test  (2 vigas, 10 filas): ['V009', 'V010']
+
+=== CONTROL ANALÍTICO MANUAL (V000_C01) ===
+delta_EB = 0.456969 mm | delta_mm (CSV) = 0.463849 mm
+
+=== SELECCIÓN DE HIPERPARÁMETROS EN VALIDACIÓN ===
+alpha = 0.001  -> MAE_val = 0.197089 mm
+alpha = 0.01   -> MAE_val = 0.197596 mm
+alpha = 0.1    -> MAE_val = 0.202509 mm
+alpha = 1.0    -> MAE_val = 0.239279 mm
+alpha = 10.0   -> MAE_val = 0.275975 mm
+
+=== EVALUACIÓN FINAL EN TEST (Vigas no vistas: ['V009', 'V010']) ===
+Baseline Euler-Bernoulli -> MAE: 0.017524 mm | RMSE: 0.020265 mm
+Ridge lineal (alpha=0.001) -> MAE: 0.153393 mm | RMSE: 0.181585 mm
+
+ESTADO DE AUDITORÍA: TODAS LAS PRUEBAS ASSERT APROBADAS.
